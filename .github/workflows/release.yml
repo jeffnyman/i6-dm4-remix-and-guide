@@ -1,0 +1,67 @@
+# Builds the Inform 6 Programmer's Guide and packs both references as zips.
+#
+# On a pull request, or when run by hand, it only checks that the guide builds and the
+# zips can be made. On a pushed tag (v*), it also makes a GitHub release for the tag with
+# the two zips attached:
+#
+#   dm4-remix.zip      the dm4-remix folder, as it is
+#   inform-guide.zip   the guide's website, built from inform-guide/guide, with its COPYING
+#
+# Each zip holds one folder, named like the zip, so unpacking both side by side keeps them
+# apart.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: inform-guide/build/package-lock.json
+
+      - name: Build the guide
+        working-directory: inform-guide/build
+        run: |
+          npm ci
+          node build.mjs --out "$RUNNER_TEMP/guide"
+
+      - name: Make the zips
+        run: |
+          set -euo pipefail
+          out=$RUNNER_TEMP/zips
+          mkdir -p "$out" "$RUNNER_TEMP/stage"
+
+          cp -R dm4-remix "$RUNNER_TEMP/stage/dm4-remix"
+          rm -f "$RUNNER_TEMP/stage/dm4-remix/.gitattributes"
+          (cd "$RUNNER_TEMP/stage" && zip -qr "$out/dm4-remix.zip" dm4-remix)
+
+          cp -R "$RUNNER_TEMP/guide/site" "$RUNNER_TEMP/stage/inform-guide"
+          cp inform-guide/COPYING "$RUNNER_TEMP/stage/inform-guide/COPYING"
+          (cd "$RUNNER_TEMP/stage" && zip -qr "$out/inform-guide.zip" inform-guide)
+
+          test -f "$RUNNER_TEMP/stage/dm4-remix/index.html"
+          test -f "$RUNNER_TEMP/stage/inform-guide/index.html"
+          ls -l "$out"
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" "$RUNNER_TEMP/zips/dm4-remix.zip" "$RUNNER_TEMP/zips/inform-guide.zip" \
+            --title "$TAG" \
+            --notes "The DM4 remix and the Inform 6 Programmer's Guide, built from $TAG."

@@ -1,0 +1,17 @@
+{
+  "name": "inform6-guide-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build system that renders the Inform 6 Programmer's Guide into a responsive HTML website.",
+  "bin": {
+    "build-guide": "./build.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs --serve"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0"
+  }
+}

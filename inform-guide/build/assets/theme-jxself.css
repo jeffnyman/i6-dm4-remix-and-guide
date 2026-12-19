@@ -1,0 +1,61 @@
+/*
+ * Copyright (C) 2026 Software Freedom Conservancy, Inc.
+ *
+ * This file is part of The Inform 6 Programmer's Guide.
+ *
+ * The Inform 6 Programmer's Guide gives you freedom: you can redistribute it
+ * and/or modify it under the terms of the GNU General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or (at your
+ * option) any later version.
+ *
+ * The Inform 6 Programmer's Guide is distributed in the hope that it will be
+ * useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with The
+ * Inform 6 Programmer's Guide. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-FileCopyrightText: 2026 Software Freedom Conservancy, Inc.
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+:root {
+  /* jxself is dark-only, so the reading settings hide their theme switch. */
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #141414;
+  --surface-2: #1f1f1f;
+  --text: #ffffff;
+  /* jxself uses #444 for de-emphasized meta, but the guide's sidebar is a wall
+     of nav links, so a lighter muted keeps them legible on black. */
+  --muted: #9a9a9a;
+  --border: #222222;
+  --link: #fd9a49;
+  --link-hover: #75c53c;
+  --accent: #fd9a49;
+  --code-bg: #0d0d0d;
+  --code-border: #262626;
+  --selection: rgba(253, 154, 73, 0.25);
+
+  /* Bright syntax tokens that read on black (the base's dark-mode set). */
+  --tok-comment: #8b949e;
+  --tok-string: #7ee787;
+  --tok-dict: #ffa657;
+  --tok-number: #79c0ff;
+  --tok-keyword: #ff7b72;
+  --tok-directive: #ff7b72;
+  --tok-literal: #79c0ff;
+  --tok-asm: #d2a8ff;
+  --tok-meta: #d2a8ff;
+  --tok-esc: #ffab70;
+
+  --font-sans: sans-serif;
+  --font-mono: Consolas, "Lucida Console", Monaco, monospace;
+}
+
+/* jxself.org tints visited links in body text. Scoped to the article so the
+   sidebar, table of contents and prev/next keep their own colors; the hover
+   rule follows so green still wins when hovering a visited link. */
+.doc a:visited { color: #7b4a29; }
+.doc a:hover { color: var(--link-hover); }

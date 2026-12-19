@@ -1,0 +1,30 @@
+# Copyright (C) 2026 Software Freedom Conservancy, Inc.
+#
+# This file is part of The Inform 6 Programmer's Guide.
+#
+# The Inform 6 Programmer's Guide gives you freedom: you can redistribute it 
+# and/or modify it under the terms of the GNU General Public License as 
+# published by the Free Software Foundation, either version 3 of the License, or 
+# (at your option) any later version.
+#
+# The Inform 6 Programmer's Guide is distributed in the hope that it will be 
+# useful, but WITHOUT ANY WARRANTY; without even the implied warranty of 
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General 
+# Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with 
+# The Inform 6 Programmer's Guide. If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-FileCopyrightText: 2026 Software Freedom Conservancy, Inc.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Source revision stamp for The Inform 6 Programmer's Guide
+#
+# git archive expands the $Format keywords below via the export-subst attribute 
+# set in .gitattributes, so this file carries the exact commit inside source 
+# snapshots that ship no .git directory. build.mjs reads it ONLY when building 
+# outside a git checkout; in a normal working tree these keywords stay 
+# unexpanded and git metadata is used instead.
+
+commit: $Format:%H$
+date:   $Format:%cs$
